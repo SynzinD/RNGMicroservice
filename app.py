@@ -39,21 +39,31 @@ def generate_id():
 
 @app.post('/shuffle')
 def shuffle():
-    """Return a shuffled list containing every index from 0 to n - 1."""
+    """Return a shuffled list of numbers."""
     data = request.get_json(silent=True)
 
     if not isinstance(data, dict) or 'n' not in data:
-        return jsonify(status='error', error='A JSON object with n is required'), 400
+        return jsonify(
+            status='error',
+            error='A JSON object with n is required'
+        ), 400
 
     # Only accept whole numbers, not decimals, strings, or booleans.
-    n = data['n']
-    if type(n) is not int:
-        return jsonify(status='error', error='n must be an integer'), 400
+    shuffle_size = data['n']
 
-    if n < 0 or n > MAX_SHUFFLE_SIZE:
-        return jsonify(status='error', error='n must be between 0 and 100000'), 400
+    if type(shuffle_size) is not int:
+        return jsonify(
+            status='error',
+            error='n must be an integer'
+        ), 400
 
-    indices = list(range(n))
+    if shuffle_size < 0 or shuffle_size > MAX_SHUFFLE_SIZE:
+        return jsonify(
+            status='error',
+            error=f'n must be between 0 and {MAX_SHUFFLE_SIZE}'
+        ), 400
+
+    indices = list(range(shuffle_size))
     random.shuffle(indices)
     return jsonify(status='success', result=indices)
 
