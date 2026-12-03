@@ -4,7 +4,7 @@ This is a simple Python microservice I made for my CS361 project. It uses Flask 
 
 ## Files and Setup
 
-- `app.py` - the microservice code.
+- `RNG.py` - the microservice code.
 - Python packages needed: `flask` (and `requests` if you want to use the example client code below).
 
 To set it up in PyCharm, open the project and install Flask in the terminal:
@@ -13,7 +13,7 @@ To set it up in PyCharm, open the project and install Flask in the terminal:
 python -m pip install flask
 ```
 
-Run `app.py` to start the microservice. It runs at `http://127.0.0.1:5002`. Leave it running while another program uses it. Press Ctrl+C to stop it.
+Run `RNG.py` to start the microservice. It runs at `http://127.0.0.1:5002`. Leave it running while another program uses it. Press Ctrl+C to stop it.
 
 ## Communication Contract
 
@@ -92,7 +92,7 @@ The `/random` endpoint needs `min` and `max` to be numbers that can be converted
 
 ## How It Works
 
-1. Start `app.py`.
+1. Start `RNG.py`.
 2. Another program sends an HTTP request to the microservice.
 3. The microservice runs the requested function using Python's `random` or `uuid` module.
 4. It sends the result back as JSON.
